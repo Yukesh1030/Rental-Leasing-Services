@@ -27,18 +27,20 @@
     <!-- Sidebar -->
     <aside id="sidebar" class="bg-primary text-white w-64 flex-shrink-0 flex flex-col transition-all duration-300 md:translate-x-0 -translate-x-full fixed md:relative z-40 h-full">
         <div class="p-6 flex items-center justify-between">
-            <img src="assets/Brand-logo.webp" alt="Logo" class="h-8" style="filter: brightness(0) invert(1);">
-            <button id="close-sidebar" class="md:hidden text-white"><i class="fas fa-times"></i></button>
+            <a href="ClientDashboard.html" class="block">
+                <img src="assets/Brand-logo_opt.webp" alt="Logo" class="h-8 hover:scale-105 transition-transform" style="filter: brightness(0) invert(1);">
+            </a>
+            <button id="close-sidebar" class="md:hidden text-white"><i class="fas fa-times text-xl"></i></button>
         </div>
         
         <div class="px-6 py-4 border-b border-white/10">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-blue-50 overflow-hidden border-2 border-accent">
-                    <img src="https://i.pravatar.cc/150?img=32" alt="Client" class="w-full h-full object-cover">
+                <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-xl border-2 border-white" id="sidebar-initials">
+                    E
                 </div>
                 <div>
-                    <h3 class="font-bold text-sm">Emily Rodriguez</h3>
-                    <p class="text-xs text-blue-200">emily@example.com</p>
+                    <h3 class="font-bold text-sm" id="sidebar-name">Emily Rodriguez</h3>
+                    <p class="text-xs text-blue-200" id="sidebar-email">emily@example.com</p>
                 </div>
             </div>
         </div>
@@ -46,67 +48,44 @@
         <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
             <!-- Menu 1 -->
             <div class="mb-2">
-                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
-                    <span class="flex items-center gap-3"><i class="fas fa-home w-5"></i> My Rentals</span>
-                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
-                </button>
-                <div class="bg-white/5 hidden submenu">
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Current Rentals</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Upcoming Rentals</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Rental History</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Favorite Listings</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Booking Status</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Rental Details</a>
-                </div>
+                <a href="ClientRentals.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-search w-5"></i> Browse Rentals
+                </a>
             </div>
 
             <!-- Menu 2 -->
             <div class="mb-2">
-                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
-                    <span class="flex items-center gap-3"><i class="fas fa-file-signature w-5"></i> My Leases</span>
-                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
-                </button>
-                <div class="bg-white/5 hidden submenu">
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Active Lease</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Lease Documents</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Renewal Requests</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Lease Expiry Date</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Download Agreement</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Lease History</a>
-                </div>
+                <a href="ClientLeases.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-file-signature w-5"></i> My Leases
+                </a>
             </div>
 
             <!-- Menu 3 -->
             <div class="mb-2">
-                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
-                    <span class="flex items-center gap-3"><i class="fas fa-credit-card w-5"></i> Payments</span>
-                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
-                </button>
-                <div class="bg-white/5 hidden submenu">
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Payment History</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Pending Payments</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Download Receipts</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Saved Payment Methods</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Billing Information</a>
-                </div>
+                <a href="ClientPayments.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-credit-card w-5"></i> Payments
+                </a>
             </div>
 
             <!-- Menu 4 -->
             <div class="mb-2">
-                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
-                    <span class="flex items-center gap-3"><i class="fas fa-user-cog w-5"></i> Profile & Support</span>
-                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
-                </button>
-                <div class="bg-white/5 hidden submenu">
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Personal Information</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Change Password</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Notification Preferences</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Support Tickets</a>
-                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">FAQs</a>
-                    <a href="Contact.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Contact Support</a>
-                </div>
+                <a href="ClientMaintenance.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-tools w-5"></i> Maintenance
+                </a>
+            </div>
+
+            <!-- Menu 5 -->
+            <div class="mb-2">
+                <a href="ClientSettings.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-user-cog w-5"></i> Account Settings
+                </a>
             </div>
             
+            <div class="mt-8 px-6">
+                <a href="Login.html" class="w-full py-3 flex items-center gap-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-xl transition-all justify-center border border-red-400/20">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>            
             <div class="mt-4 px-6">
                 <a href="Login.html" class="w-full py-2 flex items-center gap-3 text-red-400 hover:text-red-300 transition-colors">
                     <i class="fas fa-sign-out-alt w-5"></i> Logout
@@ -120,15 +99,11 @@
         <!-- Top Header -->
         <header class="bg-white shadow-sm z-10 px-6 py-4 flex justify-between items-center h-16 flex-shrink-0">
             <button id="open-sidebar" class="md:hidden text-primary text-xl"><i class="fas fa-bars"></i></button>
-            <h2 class="text-xl font-bold hidden md:block">Welcome back, Emily!</h2>
+            <h2 class="text-xl font-bold hidden md:block" id="header-welcome">Welcome back, Emily!</h2>
             
             <div class="flex items-center gap-6">
-                <button class="relative text-gray-400 hover:text-primary transition-colors">
-                    <i class="fas fa-bell text-xl"></i>
-                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white text-[8px] text-white flex items-center justify-center font-bold">1</span>
-                </button>
-                <div class="w-8 h-8 rounded-full overflow-hidden border-2 border-accent cursor-pointer">
-                    <img src="https://i.pravatar.cc/150?img=32" alt="Client" class="w-full h-full object-cover">
+                <div class="w-8 h-8 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-sm border-2 border-white cursor-pointer" id="header-initials">
+                    E
                 </div>
             </div>
         </header>
@@ -254,8 +229,26 @@
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Load user data from localStorage if available
+            const storedName = localStorage.getItem('username');
+            const storedEmail = localStorage.getItem('email');
+            if (storedName) {
+                const firstName = storedName.split(' ')[0];
+                const initial = storedName.charAt(0).toUpperCase();
+                
+                if (document.getElementById('sidebar-name')) document.getElementById('sidebar-name').textContent = storedName;
+                if (document.getElementById('header-welcome')) document.getElementById('header-welcome').textContent = `Welcome back, ${firstName}!`;
+                if (document.getElementById('sidebar-initials')) document.getElementById('sidebar-initials').textContent = initial;
+                if (document.getElementById('header-initials')) document.getElementById('header-initials').textContent = initial;
+            }
+            if (storedEmail) {
+                if (document.getElementById('sidebar-email')) document.getElementById('sidebar-email').textContent = storedEmail;
+            }
+
+
             // Sidebar Toggle Logic
             const sidebar = document.getElementById('sidebar');
             const openBtn = document.getElementById('open-sidebar');

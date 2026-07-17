@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lease Management | LeaseHub Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-primary antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="bg-primary text-white w-64 flex-shrink-0 flex flex-col transition-all duration-300 md:translate-x-0 -translate-x-full fixed md:relative z-40 h-full shadow-2xl">
+        <div class="p-6 flex items-center justify-between">
+            <a href="AdminDashboard.html" class="block">
+                <img src="assets/Brand-logo_opt.webp" alt="Logo" class="h-8 hover:scale-105 transition-transform" style="filter: brightness(0) invert(1);">
+            </a>
+            <button id="close-sidebar" class="md:hidden text-white"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        
+        <div class="px-6 py-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-xl border-2 border-white shadow-lg" id="sidebar-initials">
+                    A
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm" id="sidebar-name">System Admin</h3>
+                    <p class="text-xs text-blue-200" id="sidebar-email">admin@leasehub.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+            <div class="mb-2">
+                <a href="AdminRentals.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-building w-5"></i> Rental Management
+                </a>
+            </div>
+            <div class="mb-2 bg-white/10 rounded-r-full mr-4 border-l-4 border-accent">
+                <a href="AdminLeases.html" class="w-full px-6 py-3 flex items-center gap-3 text-left text-accent hover:bg-white/5 transition-colors focus:outline-none font-bold">
+                    <i class="fas fa-file-contract w-5"></i> Lease Management
+                </a>
+            </div>
+            <div class="mb-2">
+                <a href="AdminCustomers.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-users w-5"></i> Customer Management
+                </a>
+            </div>
+            <div class="mb-2">
+                <a href="AdminPayments.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-chart-line w-5"></i> Payments & Reports
+                </a>
+            </div>
+            <div class="mb-2">
+                <a href="AdminSettings.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-cog w-5"></i> Platform Settings
+                </a>
+            </div>
+            
+            <div class="mt-8 px-6">
+                <a href="Login.html" class="w-full py-3 flex items-center gap-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-xl transition-all justify-center border border-red-400/20">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-[#F8FAFC]">
+        <!-- Top Header -->
+        <header class="bg-white/80 backdrop-blur-md shadow-sm z-10 px-6 py-4 flex justify-between items-center h-16 flex-shrink-0 border-b border-gray-100">
+            <div class="flex items-center gap-4">
+                <button id="open-sidebar" class="md:hidden text-primary text-xl hover:text-accent transition-colors"><i class="fas fa-bars"></i></button>
+                <h2 class="text-xl font-bold hidden md:block text-gray-800" id="header-welcome">Lease Management</h2>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="w-9 h-9 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-sm border-2 border-white shadow-md cursor-pointer hover:scale-110 transition-transform" id="header-initials">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar relative">
+            <div class="absolute inset-0 bg-primary opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #000 1px, transparent 0); background-size: 24px 24px;"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto space-y-8">
+                
+                <!-- Section 1: Lease Status Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex flex-col hover:shadow-md transition-all">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-sm text-gray-500 font-semibold">Active Leases</p>
+                            <i class="fas fa-file-contract text-blue-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">876</h3>
+                        <p class="text-xs text-green-500 mt-2"><i class="fas fa-arrow-up mr-1"></i> 12% this month</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex flex-col hover:shadow-md transition-all">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-sm text-gray-500 font-semibold">Pending Approvals</p>
+                            <i class="fas fa-clock text-yellow-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">24</h3>
+                        <p class="text-xs text-gray-400 mt-2">Requires signature</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex flex-col hover:shadow-md transition-all">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-sm text-gray-500 font-semibold">Expiring Soon</p>
+                            <i class="fas fa-exclamation-circle text-orange-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">18</h3>
+                        <p class="text-xs text-gray-400 mt-2">Within 30 days</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex flex-col hover:shadow-md transition-all">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-sm text-gray-500 font-semibold">Total Lease Value</p>
+                            <i class="fas fa-dollar-sign text-accent text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800">$4.2M</h3>
+                        <p class="text-xs text-green-500 mt-2">Annualized</p>
+                    </div>
+                </div>
+
+                <!-- Section 2: Active Contracts Data Grid -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden gs-fade">
+                    <div class="p-6 border-b border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <h3 class="text-xl font-bold text-gray-800">Active Contracts</h3>
+                        <div class="flex gap-2">
+                            <button class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-semibold transition-colors"><i class="fas fa-filter mr-2"></i> Filter</button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition-colors"><i class="fas fa-plus mr-2"></i> New Lease</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 text-gray-500 text-sm uppercase tracking-wider">
+                                    <th class="p-4 font-semibold">Lease ID</th>
+                                    <th class="p-4 font-semibold">Tenant</th>
+                                    <th class="p-4 font-semibold">Property</th>
+                                    <th class="p-4 font-semibold">End Date</th>
+                                    <th class="p-4 font-semibold">Status</th>
+                                    <th class="p-4 font-semibold text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-medium text-gray-700">#LS-9021</td>
+                                    <td class="p-4 font-bold text-gray-800">Emily Rodriguez</td>
+                                    <td class="p-4 text-gray-600 text-sm">Apt 4B, Manhattan Blvd</td>
+                                    <td class="p-4 text-sm text-gray-600">Oct 15, 2027</td>
+                                    <td class="p-4"><span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Active</span></td>
+                                    <td class="p-4 flex gap-2 justify-center">
+                                        <button class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 text-blue-600 transition-colors" title="View Document"><i class="fas fa-eye"></i></button>
+                                        <button class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors" title="Download"><i class="fas fa-download"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-medium text-gray-700">#LS-9022</td>
+                                    <td class="p-4 font-bold text-gray-800">TechCorp Inc.</td>
+                                    <td class="p-4 text-gray-600 text-sm">Silicon Ave, Floor 3</td>
+                                    <td class="p-4 text-sm text-orange-600 font-semibold">Aug 01, 2026</td>
+                                    <td class="p-4"><span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold">Expiring Soon</span></td>
+                                    <td class="p-4 flex gap-2 justify-center">
+                                        <button class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 text-blue-600 transition-colors" title="View Document"><i class="fas fa-eye"></i></button>
+                                        <button class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors" title="Download"><i class="fas fa-download"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="p-4 font-medium text-gray-700">#LS-9023</td>
+                                    <td class="p-4 font-bold text-gray-800">Marcus Cole</td>
+                                    <td class="p-4 text-gray-600 text-sm">Villa 7, Sunset Drive</td>
+                                    <td class="p-4 text-sm text-gray-600">Pending</td>
+                                    <td class="p-4"><span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold">Awaiting Sig</span></td>
+                                    <td class="p-4 flex gap-2 justify-center">
+                                        <button class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 text-blue-600 transition-colors" title="View Document"><i class="fas fa-eye"></i></button>
+                                        <button class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors" title="Download"><i class="fas fa-download"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Section 3: Expiring Soon Alerts -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fas fa-bell text-orange-500 text-xl"></i>
+                            <h3 class="text-xl font-bold text-gray-800">Expiring Leases Alerts</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-orange-50/50 border border-orange-100 rounded-xl flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">TechCorp Inc. (Office Space)</h4>
+                                    <p class="text-sm text-orange-600 mt-1">Expires in 14 Days</p>
+                                </div>
+                                <button class="text-sm font-bold bg-white border border-orange-200 text-orange-600 px-4 py-2 rounded-lg hover:bg-orange-600 hover:text-white transition-colors">Send Renewal</button>
+                            </div>
+                            <div class="p-4 bg-orange-50/50 border border-orange-100 rounded-xl flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">David Smith (Apt 12)</h4>
+                                    <p class="text-sm text-orange-600 mt-1">Expires in 21 Days</p>
+                                </div>
+                                <button class="text-sm font-bold bg-white border border-orange-200 text-orange-600 px-4 py-2 rounded-lg hover:bg-orange-600 hover:text-white transition-colors">Send Renewal</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Document Templates / Quick Actions -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-fade">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Document Templates</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 border border-gray-200 rounded-xl hover:border-primary hover:shadow-md transition-all cursor-pointer group text-center">
+                                <i class="fas fa-file-word text-3xl text-blue-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <h4 class="font-bold text-gray-800 text-sm">Standard Residential</h4>
+                                <p class="text-xs text-gray-500 mt-1">Download Template</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-xl hover:border-primary hover:shadow-md transition-all cursor-pointer group text-center">
+                                <i class="fas fa-file-pdf text-3xl text-red-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <h4 class="font-bold text-gray-800 text-sm">Commercial Lease</h4>
+                                <p class="text-xs text-gray-500 mt-1">Download Template</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-xl hover:border-primary hover:shadow-md transition-all cursor-pointer group text-center">
+                                <i class="fas fa-envelope-open-text text-3xl text-green-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <h4 class="font-bold text-gray-800 text-sm">Eviction Notice</h4>
+                                <p class="text-xs text-gray-500 mt-1">Generate PDF</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-xl hover:border-primary hover:shadow-md transition-all cursor-pointer group text-center">
+                                <i class="fas fa-handshake text-3xl text-purple-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <h4 class="font-bold text-gray-800 text-sm">Renewal Agreement</h4>
+                                <p class="text-xs text-gray-500 mt-1">Generate PDF</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 800, once: true });
+            
+            // Load user data from localStorage
+            const storedName = localStorage.getItem('username');
+            if (storedName) {
+                const initial = storedName.charAt(0).toUpperCase();
+                if (document.getElementById('sidebar-name')) document.getElementById('sidebar-name').textContent = storedName;
+                if (document.getElementById('sidebar-initials')) document.getElementById('sidebar-initials').textContent = initial;
+                if (document.getElementById('header-initials')) document.getElementById('header-initials').textContent = initial;
+            }
+
+            // Sidebar Toggle Logic
+            const sidebar = document.getElementById('sidebar');
+            const openBtn = document.getElementById('open-sidebar');
+            const closeBtn = document.getElementById('close-sidebar');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                
+                let overlay = document.getElementById('sidebar-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'sidebar-overlay';
+                    overlay.className = 'fixed inset-0 bg-black/50 z-30 md:hidden opacity-0 transition-opacity duration-300';
+                    document.body.appendChild(overlay);
+                    overlay.addEventListener('click', toggleSidebar);
+                }
+                
+                if (sidebar.classList.contains('-translate-x-full')) {
+                    overlay.classList.remove('opacity-100');
+                    setTimeout(() => overlay.classList.add('hidden'), 300);
+                } else {
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                }
+            }
+
+            if(openBtn) openBtn.addEventListener('click', toggleSidebar);
+            if(closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+
+            // GSAP Animations
+            gsap.from('.gs-card', { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' });
+            gsap.from('.gs-fade', { y: 30, opacity: 0, duration: 0.8, delay: 0.3, ease: 'power3.out' });
+        });
+    </script>
+    <!-- 404 Redirect Script for dummy links/buttons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href="#"], button:not([id*="sidebar"]):not([type="submit"]):not([id*="close"]):not([id*="open"])').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

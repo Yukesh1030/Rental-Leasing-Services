@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | LeaseHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-primary antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="bg-primary text-white w-64 flex-shrink-0 flex flex-col transition-all duration-300 md:translate-x-0 -translate-x-full fixed md:relative z-40 h-full shadow-2xl">
+        <div class="p-6 flex items-center justify-between">
+            <a href="ClientDashboard.html" class="block">
+                <img src="assets/Brand-logo_opt.webp" alt="Logo" class="h-8 hover:scale-105 transition-transform" style="filter: brightness(0) invert(1);">
+            </a>
+            <button id="close-sidebar" class="md:hidden text-white"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        
+        <div class="px-6 py-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-xl border-2 border-white shadow-lg" id="sidebar-initials">
+                    C
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm" id="sidebar-name">Client Name</h3>
+                    <p class="text-xs text-blue-200" id="sidebar-email">client@example.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+            <!-- Menu 1 -->
+            <div class="mb-2">
+                <a href="ClientRentals.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-search w-5"></i> Browse Rentals
+                </a>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="mb-2">
+                <a href="ClientLeases.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-file-signature w-5"></i> My Leases
+                </a>
+            </div>
+
+            <!-- Menu 3 -->
+            <div class="mb-2 bg-white/10 rounded-r-full mr-4 border-l-4 border-accent">
+                <a href="ClientPayments.html" class="w-full px-6 py-3 flex items-center gap-3 text-left text-accent hover:bg-white/5 transition-colors focus:outline-none font-bold">
+                    <i class="fas fa-credit-card w-5"></i> Payments
+                </a>
+            </div>
+
+            <!-- Menu 4 -->
+            <div class="mb-2">
+                <a href="ClientMaintenance.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-tools w-5"></i> Maintenance
+                </a>
+            </div>
+
+            <!-- Menu 5 -->
+            <div class="mb-2">
+                <a href="ClientSettings.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-user-cog w-5"></i> Account Settings
+                </a>
+            </div>
+            
+            <div class="mt-8 px-6">
+                <a href="Login.html" class="w-full py-3 flex items-center gap-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-xl transition-all justify-center border border-red-400/20">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-[#F8FAFC]">
+        <!-- Top Header -->
+        <header class="bg-white/80 backdrop-blur-md shadow-sm z-10 px-6 py-4 flex justify-between items-center h-16 flex-shrink-0 border-b border-gray-100">
+            <div class="flex items-center gap-4">
+                <button id="open-sidebar" class="md:hidden text-primary text-xl hover:text-accent transition-colors"><i class="fas fa-bars"></i></button>
+                <h2 class="text-xl font-bold hidden md:block text-gray-800" id="header-welcome">Payments</h2>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="w-9 h-9 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-sm border-2 border-white shadow-md cursor-pointer hover:scale-110 transition-transform" id="header-initials">
+                    C
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar relative">
+            <div class="absolute inset-0 bg-primary opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #000 1px, transparent 0); background-size: 24px 24px;"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto space-y-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Section 1: Payment Summary -->
+                    <div class="lg:col-span-2 bg-gradient-to-r from-primary to-gray-800 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden gs-fade">
+                        <div class="absolute right-0 top-0 w-64 h-64 bg-accent/20 blur-[80px] rounded-full pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                            <div>
+                                <p class="text-gray-300 font-bold tracking-wider text-sm uppercase mb-2">Current Balance</p>
+                                <h3 class="text-5xl font-bold mb-4">$3,200.<span class="text-2xl text-gray-400">00</span></h3>
+                                <p class="text-sm bg-white/10 inline-block px-3 py-1 rounded-lg"><i class="far fa-calendar-alt mr-2 text-accent"></i> Due on <strong>Nov 1, 2026</strong></p>
+                            </div>
+                            <div class="w-full md:w-auto bg-white/10 p-6 rounded-2xl backdrop-blur-md border border-white/10 text-center">
+                                <p class="text-sm text-gray-300 mb-4">Oceanfront Luxury Villa</p>
+                                <button class="w-full px-8 py-3 bg-accent text-white font-bold rounded-xl hover:bg-green-600 transition-all shadow-lg shadow-accent/30 text-lg">Pay Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Auto-Pay Settings -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 gs-fade flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center text-xl"><i class="fas fa-sync-alt"></i></div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Auto-Pay is Off</h3>
+                            <p class="text-sm text-gray-500 mb-6">Never miss a payment. Set up Auto-Pay to automatically deduct rent on the 1st of every month.</p>
+                        </div>
+                        <button class="w-full py-3 border-2 border-dashed border-gray-300 text-gray-600 font-bold rounded-xl hover:border-primary hover:text-primary transition-colors">Set Up Auto-Pay</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Section 2: Payment Methods -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-gray-800">Payment Methods</h3>
+                            <button class="text-sm font-bold text-blue-500 hover:underline"><i class="fas fa-plus mr-1"></i> Add New</button>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Card 1 -->
+                            <div class="p-4 border-2 border-accent bg-green-50 rounded-2xl flex items-center justify-between relative overflow-hidden group cursor-pointer">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-8 bg-primary rounded flex items-center justify-center text-white text-xs font-bold italic"><i class="fab fa-cc-visa text-xl"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 text-sm">Visa ending in 4242</h4>
+                                        <p class="text-xs text-gray-500">Expires 12/28</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs font-bold text-accent">Default</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2 -->
+                            <div class="p-4 border border-gray-200 rounded-2xl flex items-center justify-between hover:border-gray-300 transition-colors cursor-pointer">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-8 bg-gray-100 rounded flex items-center justify-center text-gray-600"><i class="fas fa-university"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 text-sm">Chase Checking</h4>
+                                        <p class="text-xs text-gray-500">Account ending in 8891</p>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-red-500 transition-colors"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Transaction History -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-gray-800">Recent Transactions</h3>
+                            <button class="text-sm text-gray-500 hover:text-primary transition-colors"><i class="fas fa-filter"></i> Filter</button>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Transaction 1 -->
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-gray-100">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center"><i class="fas fa-check"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 text-sm">October Rent</h4>
+                                        <p class="text-xs text-gray-500">Oct 1, 2026 • Visa *4242</p>
+                                    </div>
+                                </div>
+                                <div class="text-right flex items-center gap-4">
+                                    <span class="font-bold text-gray-800">$3,200.00</span>
+                                    <button class="text-gray-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-file-download"></i></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Transaction 2 -->
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-gray-100">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center"><i class="fas fa-check"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 text-sm">September Rent</h4>
+                                        <p class="text-xs text-gray-500">Sep 1, 2026 • Visa *4242</p>
+                                    </div>
+                                </div>
+                                <div class="text-right flex items-center gap-4">
+                                    <span class="font-bold text-gray-800">$3,200.00</span>
+                                    <button class="text-gray-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-file-download"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Transaction 3 -->
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors group cursor-pointer border border-transparent hover:border-gray-100">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fas fa-tools"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 text-sm">Maintenance Fee</h4>
+                                        <p class="text-xs text-gray-500">Aug 15, 2026 • Chase *8891</p>
+                                    </div>
+                                </div>
+                                <div class="text-right flex items-center gap-4">
+                                    <span class="font-bold text-gray-800">$150.00</span>
+                                    <button class="text-gray-400 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-file-download"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full text-center mt-4 text-sm font-bold text-blue-500 hover:underline">View All History</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load user data from localStorage
+            const storedName = localStorage.getItem('username');
+            const storedEmail = localStorage.getItem('email');
+            if (storedName) {
+                const initial = storedName.charAt(0).toUpperCase();
+                if (document.getElementById('sidebar-name')) document.getElementById('sidebar-name').textContent = storedName;
+                if (document.getElementById('sidebar-initials')) document.getElementById('sidebar-initials').textContent = initial;
+                if (document.getElementById('header-initials')) document.getElementById('header-initials').textContent = initial;
+            }
+            if (storedEmail) {
+                if (document.getElementById('sidebar-email')) document.getElementById('sidebar-email').textContent = storedEmail;
+            }
+
+            // Sidebar Toggle Logic
+            const sidebar = document.getElementById('sidebar');
+            const openBtn = document.getElementById('open-sidebar');
+            const closeBtn = document.getElementById('close-sidebar');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                
+                let overlay = document.getElementById('sidebar-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'sidebar-overlay';
+                    overlay.className = 'fixed inset-0 bg-black/50 z-30 md:hidden opacity-0 transition-opacity duration-300';
+                    document.body.appendChild(overlay);
+                    overlay.addEventListener('click', toggleSidebar);
+                }
+                
+                if (sidebar.classList.contains('-translate-x-full')) {
+                    overlay.classList.remove('opacity-100');
+                    setTimeout(() => overlay.classList.add('hidden'), 300);
+                } else {
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                }
+            }
+
+            if(openBtn) openBtn.addEventListener('click', toggleSidebar);
+            if(closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+
+            // GSAP Animations
+            gsap.from('.gs-fade', { y: 30, opacity: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' });
+        });
+    </script>
+    <!-- 404 Redirect Script for dummy links/buttons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href="#"], button:not([id*="sidebar"]):not([type="submit"]):not([id*="close"]):not([id*="open"])').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

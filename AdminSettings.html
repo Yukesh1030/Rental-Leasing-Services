@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Settings | LeaseHub Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-primary antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="bg-primary text-white w-64 flex-shrink-0 flex flex-col transition-all duration-300 md:translate-x-0 -translate-x-full fixed md:relative z-40 h-full shadow-2xl">
+        <div class="p-6 flex items-center justify-between">
+            <a href="AdminDashboard.html" class="block">
+                <img src="assets/Brand-logo_opt.webp" alt="Logo" class="h-8 hover:scale-105 transition-transform" style="filter: brightness(0) invert(1);">
+            </a>
+            <button id="close-sidebar" class="md:hidden text-white"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        
+        <div class="px-6 py-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-xl border-2 border-white shadow-lg" id="sidebar-initials">
+                    A
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm" id="sidebar-name">System Admin</h3>
+                    <p class="text-xs text-blue-200" id="sidebar-email">admin@leasehub.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+            <div class="mb-2">
+                <a href="AdminRentals.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-building w-5"></i> Rental Management
+                </a>
+            </div>
+            <div class="mb-2">
+                <a href="AdminLeases.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-file-contract w-5"></i> Lease Management
+                </a>
+            </div>
+            <div class="mb-2">
+                <a href="AdminCustomers.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-users w-5"></i> Customer Management
+                </a>
+            </div>
+            <div class="mb-2">
+                <a href="AdminPayments.html" class="w-full px-6 py-3 flex items-center gap-3 text-left hover:bg-white/10 transition-colors focus:outline-none rounded-r-full mr-4">
+                    <i class="fas fa-chart-line w-5"></i> Payments & Reports
+                </a>
+            </div>
+            <div class="mb-2 bg-white/10 rounded-r-full mr-4 border-l-4 border-accent">
+                <a href="AdminSettings.html" class="w-full px-6 py-3 flex items-center gap-3 text-left text-accent hover:bg-white/5 transition-colors focus:outline-none font-bold">
+                    <i class="fas fa-cog w-5"></i> Platform Settings
+                </a>
+            </div>
+            
+            <div class="mt-8 px-6">
+                <a href="Login.html" class="w-full py-3 flex items-center gap-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-xl transition-all justify-center border border-red-400/20">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-[#F8FAFC]">
+        <!-- Top Header -->
+        <header class="bg-white/80 backdrop-blur-md shadow-sm z-10 px-6 py-4 flex justify-between items-center h-16 flex-shrink-0 border-b border-gray-100">
+            <div class="flex items-center gap-4">
+                <button id="open-sidebar" class="md:hidden text-primary text-xl hover:text-accent transition-colors"><i class="fas fa-bars"></i></button>
+                <h2 class="text-xl font-bold hidden md:block text-gray-800" id="header-welcome">Platform Settings</h2>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="w-9 h-9 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-sm border-2 border-white shadow-md cursor-pointer hover:scale-110 transition-transform" id="header-initials">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar relative">
+            <div class="absolute inset-0 bg-primary opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #000 1px, transparent 0); background-size: 24px 24px;"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto space-y-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Section 1: General Preferences -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fas fa-building text-blue-500 text-xl"></i>
+                            <h3 class="text-xl font-bold text-gray-800">General Preferences</h3>
+                        </div>
+                        <form class="space-y-4" onsubmit="event.preventDefault(); window.location.href='404.html';">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Company Name</label>
+                                <input type="text" value="LeaseHub Global Inc." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-accent" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Support Email</label>
+                                    <input type="email" value="support@leasehub.com" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-accent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Timezone</label>
+                                    <select class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-accent" required>
+                                        <option>EST (Eastern Standard Time)</option>
+                                        <option>PST (Pacific Standard Time)</option>
+                                        <option>UTC</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Platform Logo</label>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center border border-dashed border-gray-300">
+                                        <i class="fas fa-image text-gray-400"></i>
+                                    </div>
+                                    <button type="button" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded transition-colors text-sm">Upload New</button>
+                                </div>
+                            </div>
+                            <button type="submit" class="bg-primary text-white px-6 py-2 rounded-lg font-bold hover:bg-gray-800 transition-colors mt-4">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- Section 2: Security & Roles -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fas fa-shield-alt text-accent text-xl"></i>
+                            <h3 class="text-xl font-bold text-gray-800">Security & Roles</h3>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl bg-gray-50">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Two-Factor Authentication (2FA)</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Require all admins to use 2FA</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-3 text-sm">Active Admins</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm">SA</div>
+                                            <div>
+                                                <p class="font-semibold text-sm text-gray-800">System Admin</p>
+                                                <p class="text-xs text-gray-500">Super Admin</p>
+                                            </div>
+                                        </div>
+                                        <button class="text-gray-400 hover:text-primary"><i class="fas fa-cog"></i></button>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center font-bold text-sm">JS</div>
+                                            <div>
+                                                <p class="font-semibold text-sm text-gray-800">Jane Smith</p>
+                                                <p class="text-xs text-gray-500">Support Lead</p>
+                                            </div>
+                                        </div>
+                                        <button class="text-gray-400 hover:text-primary"><i class="fas fa-cog"></i></button>
+                                    </div>
+                                    <button class="w-full py-2 border border-dashed border-gray-300 text-gray-500 rounded-lg hover:border-primary hover:text-primary transition-colors text-sm font-semibold"><i class="fas fa-plus mr-2"></i> Invite New Admin</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Section 3: Notification Config -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fas fa-bell text-yellow-500 text-xl"></i>
+                            <h3 class="text-xl font-bold text-gray-800">Notification Settings</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md transition-shadow">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">New Lease Requests</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Email alerts when a tenant applies</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md transition-shadow">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Payment Confirmations</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Send receipt emails to customers</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md transition-shadow">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Maintenance SMS Alerts</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Text alerts for urgent maintenance</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md transition-shadow">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Daily Digest</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Summary report sent to admins at 8 AM</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Integrations -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-fade">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-plug text-purple-500 text-xl"></i>
+                                <h3 class="text-xl font-bold text-gray-800">API & Integrations</h3>
+                            </div>
+                            <button class="text-sm text-blue-600 hover:underline font-semibold">API Docs</button>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fab fa-stripe text-indigo-600 text-2xl"></i>
+                                        <h4 class="font-bold text-gray-800">Stripe Payments</h4>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">Connected</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mb-3">Processing credit cards and ACH transfers.</p>
+                                <button class="text-xs font-semibold text-gray-500 border border-gray-200 px-3 py-1 rounded hover:bg-gray-50">Manage Keys</button>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-envelope text-red-500 text-xl"></i>
+                                        <h4 class="font-bold text-gray-800">SendGrid Email</h4>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">Connected</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mb-3">Transactional and marketing emails.</p>
+                                <button class="text-xs font-semibold text-gray-500 border border-gray-200 px-3 py-1 rounded hover:bg-gray-50">Manage Keys</button>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-xl p-4 opacity-75">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-sms text-green-500 text-xl"></i>
+                                        <h4 class="font-bold text-gray-800">Twilio SMS</h4>
+                                    </div>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs font-bold rounded">Disconnected</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mb-3">Enable SMS notifications for tenants.</p>
+                                <button class="text-xs font-semibold text-primary border border-primary px-3 py-1 rounded hover:bg-primary hover:text-white transition-colors">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 800, once: true });
+            
+            // Load user data from localStorage
+            const storedName = localStorage.getItem('username');
+            if (storedName) {
+                const initial = storedName.charAt(0).toUpperCase();
+                if (document.getElementById('sidebar-name')) document.getElementById('sidebar-name').textContent = storedName;
+                if (document.getElementById('sidebar-initials')) document.getElementById('sidebar-initials').textContent = initial;
+                if (document.getElementById('header-initials')) document.getElementById('header-initials').textContent = initial;
+            }
+
+            // Sidebar Toggle Logic
+            const sidebar = document.getElementById('sidebar');
+            const openBtn = document.getElementById('open-sidebar');
+            const closeBtn = document.getElementById('close-sidebar');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                
+                let overlay = document.getElementById('sidebar-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'sidebar-overlay';
+                    overlay.className = 'fixed inset-0 bg-black/50 z-30 md:hidden opacity-0 transition-opacity duration-300';
+                    document.body.appendChild(overlay);
+                    overlay.addEventListener('click', toggleSidebar);
+                }
+                
+                if (sidebar.classList.contains('-translate-x-full')) {
+                    overlay.classList.remove('opacity-100');
+                    setTimeout(() => overlay.classList.add('hidden'), 300);
+                } else {
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                }
+            }
+
+            if(openBtn) openBtn.addEventListener('click', toggleSidebar);
+            if(closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+
+            // GSAP Animations
+            gsap.from('.gs-card', { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' });
+            gsap.from('.gs-fade', { y: 30, opacity: 0, duration: 0.8, delay: 0.3, ease: 'power3.out' });
+        });
+    </script>
+    <!-- 404 Redirect Script for dummy links/buttons -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href="#"], button:not([id*="sidebar"]):not([type="submit"]):not([id*="close"]):not([id*="open"])').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '404.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
