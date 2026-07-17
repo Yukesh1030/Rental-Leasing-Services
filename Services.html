@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | LeaseHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-primary antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 py-4 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="assets/Brand-logo.webp" alt="LeaseHub Logo" class="h-10 w-auto" style="filter: brightness(0) saturate(100%) invert(20%) sepia(50%) saturate(1400%) hue-rotate(200deg) brightness(95%) contrast(100%);">
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center text-primary font-medium">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="Rentals.html" class="nav-link">Rentals</a>
+                <a href="Leasing.html" class="nav-link">Leasing</a>
+                <a href="Services.html" class="nav-link text-accent">Services</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="Login.html" class="btn-primary px-6 py-2 rounded-full font-semibold">Login</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-primary text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary shadow-lg absolute w-full left-0 top-full flex flex-col space-y-4 px-6 py-6 border-t border-gray-100">
+            <a href="index.html" class="text-primary hover:text-accent font-medium">Home</a>
+            <a href="Rentals.html" class="text-primary hover:text-accent font-medium">Rentals</a>
+            <a href="Leasing.html" class="text-primary hover:text-accent font-medium">Leasing</a>
+            <a href="Services.html" class="text-accent font-semibold">Services</a>
+            <a href="Contact.html" class="text-primary hover:text-accent font-medium">Contact</a>
+            <a href="Login.html" class="btn-primary text-center py-2 rounded-lg font-semibold mt-4">Login</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="relative pt-32 pb-20 bg-primary text-white overflow-hidden min-h-[50vh] flex items-center">
+        <!-- Parallax Background Elements -->
+        <div class="absolute w-96 h-96 bg-accent rounded-full opacity-20 filter blur-3xl -top-20 -left-20 gs-parallax" data-speed="0.5"></div>
+        <div class="absolute w-[30rem] h-[30rem] bg-blue-500 rounded-full opacity-20 filter blur-3xl -bottom-40 -right-20 gs-parallax" data-speed="-0.3"></div>
+        
+        <div class="container mx-auto px-4 md:px-8 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 gs-hero-text">Complete Rental Services</h1>
+            <p class="text-xl text-blue-200 mb-10 max-w-3xl mx-auto gs-hero-text">Beyond just leasing. We provide end-to-end management, maintenance, and logistics to ensure a seamless experience.</p>
+        </div>
+    </section>
+
+    <!-- 2. Property Management -->
+    <section class="py-24 bg-white relative">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-blue-50 rounded-3xl transform -translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="assets/Apartments-1.webp" alt="Property Management" class="rounded-3xl shadow-lg w-full h-[400px] object-cover">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-accent text-primary flex items-center justify-center text-xl"><i class="fas fa-home"></i></div>
+                        <div>
+                            <p class="font-bold text-lg">24/7</p>
+                            <p class="text-xs text-gray-500">Active Management</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-4xl font-bold mb-6 text-primary">Property Management</h2>
+                    <p class="text-lg text-gray-600 mb-6">Leave the day-to-day operations to us. We handle tenant screening, rent collection, and property upkeep so you can focus on maximizing your investments.</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check text-accent"></i> Comprehensive tenant screening</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check text-accent"></i> Automated rent collection</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check text-accent"></i> Regular property inspections</li>
+                    </ul>
+                    <a href="404.html" class="btn-outline px-8 py-3 rounded-full font-bold inline-block">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Maintenance Support -->
+    <section class="py-24 bg-gray-50 relative overflow-hidden">
+        <div class="blob blob-1"></div>
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-16">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <h2 class="text-4xl font-bold mb-6 text-primary">Maintenance Support</h2>
+                    <p class="text-lg text-gray-600 mb-6">Our rapid-response maintenance team ensures that properties and equipment remain in peak condition. Minimize downtime and unexpected repair costs.</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-tools text-accent"></i> 24/7 Emergency Repairs</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-tools text-accent"></i> Preventative Maintenance Plans</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-tools text-accent"></i> Certified Technical Specialists</li>
+                    </ul>
+                    <a href="404.html" class="btn-outline px-8 py-3 rounded-full font-bold inline-block">Request Support</a>
+                </div>
+                <div class="md:w-1/2 relative" data-aos="fade-left">
+                    <div class="absolute inset-0 bg-orange-50 rounded-3xl transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="assets/villa-3.webp" alt="Maintenance" class="rounded-3xl shadow-lg w-full h-[400px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Insurance Assistance -->
+    <section class="py-24 bg-white relative">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute inset-0 bg-blue-50 rounded-3xl transform -translate-x-4 -translate-y-4 -z-10"></div>
+                    <img src="assets/home-page-cover2.webp" alt="Insurance" class="rounded-3xl shadow-lg w-full h-[400px] object-cover">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h2 class="text-4xl font-bold mb-6 text-primary">Insurance Assistance</h2>
+                    <p class="text-lg text-gray-600 mb-6">Protect your assets with our comprehensive insurance partnerships. We help you navigate policies to find the best coverage for your rentals.</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-shield-alt text-accent"></i> Liability Coverage</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-shield-alt text-accent"></i> Property Damage Protection</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i class="fas fa-shield-alt text-accent"></i> Simplified Claims Process</li>
+                    </ul>
+                    <a href="404.html" class="btn-outline px-8 py-3 rounded-full font-bold inline-block">View Coverage Options</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Moving & Logistics -->
+    <section class="py-24 bg-primary text-secondary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-16">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <h2 class="text-4xl font-bold mb-6 text-white">Moving & Logistics</h2>
+                    <p class="text-lg text-blue-200 mb-6">Transitioning to a new space or transporting heavy equipment? Our logistics team ensures a safe, timely, and fully insured move.</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-blue-100"><i class="fas fa-truck text-accent"></i> Door-to-Door Delivery</li>
+                        <li class="flex items-center gap-3 text-blue-100"><i class="fas fa-truck text-accent"></i> Heavy Machinery Transport</li>
+                        <li class="flex items-center gap-3 text-blue-100"><i class="fas fa-truck text-accent"></i> Real-time Tracking</li>
+                    </ul>
+                    <a href="404.html" class="btn-accent px-8 py-3 rounded-full font-bold inline-block">Book Logistics</a>
+                </div>
+                <div class="md:w-1/2 relative" data-aos="fade-left">
+                    <img src="assets/villa-1.webp" alt="Logistics" class="rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] w-full h-[400px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Service Packages -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4 text-primary">Service Packages</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Bundle our services to maximize value and streamline your operations.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Essential Card -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 gs-price-card">
+                    <div class="w-16 h-16 bg-blue-50 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Essential</h3>
+                    <p class="text-gray-500 mb-6 min-h-[48px]">Core maintenance and basic management.</p>
+                    <div class="text-4xl font-bold text-primary mb-8">$150<span class="text-base text-gray-500 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Basic Maintenance</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Rent Collection</span></li>
+                        <li class="flex items-start gap-3 text-gray-400"><i class="fas fa-times-circle mt-1"></i> <span>Insurance Support</span></li>
+                    </ul>
+                    <a href="404.html" class="btn-outline w-full block text-center py-3 rounded-xl font-bold">Select Essential</a>
+                </div>
+
+                <!-- Comprehensive Card -->
+                <div class="bg-primary text-white rounded-3xl p-8 shadow-2xl relative transform scale-105 z-10 gs-price-card">
+                    <div class="absolute -top-4 right-8 bg-accent text-primary px-4 py-1 rounded-full text-sm font-bold">Most Popular</div>
+                    <div class="w-16 h-16 bg-white/10 text-accent rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Comprehensive</h3>
+                    <p class="text-blue-200 mb-6 min-h-[48px]">Full property management and support.</p>
+                    <div class="text-4xl font-bold mb-8">$299<span class="text-base text-blue-200 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>24/7 Maintenance</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Full Management</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Basic Insurance Assist</span></li>
+                    </ul>
+                    <a href="404.html" class="btn-accent w-full block text-center py-3 rounded-xl font-bold">Select Comprehensive</a>
+                </div>
+
+                <!-- Enterprise Card -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 gs-price-card">
+                    <div class="w-16 h-16 bg-blue-50 text-primary rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                    <p class="text-gray-500 mb-6 min-h-[48px]">All-inclusive logistics and premium care.</p>
+                    <div class="text-4xl font-bold text-primary mb-8">$599<span class="text-base text-gray-500 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Priority Logistics</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Full Insurance Coverage</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-accent mt-1"></i> <span>Dedicated Manager</span></li>
+                    </ul>
+                    <a href="404.html" class="btn-outline w-full block text-center py-3 rounded-xl font-bold">Select Enterprise</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Book a Service CTA -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+            <div class="bg-gray-50 rounded-3xl p-10 md:p-16 text-center border border-gray-100 shadow-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-accent opacity-10 rounded-bl-full"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-primary opacity-10 rounded-tr-full"></div>
+                
+                <h2 class="text-4xl font-bold text-primary mb-6 relative z-10" data-aos="fade-up">Need a Custom Service Plan?</h2>
+                <p class="text-lg text-gray-600 mb-10 max-w-2xl mx-auto relative z-10" data-aos="fade-up" data-aos-delay="100">Contact our service specialists to build a tailored package that perfectly aligns with your specific requirements and budget.</p>
+                
+                <div data-aos="fade-up" data-aos-delay="200" class="relative z-10">
+                    <a href="Contact.html" class="btn-primary px-10 py-4 rounded-full text-lg font-bold shadow-lg hover:shadow-primary/40">Book a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-secondary pt-20 pb-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <img src="assets/Brand-logo.webp" alt="LeaseHub Logo" class="h-12 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-300 mb-6 max-w-xs">Your trusted partner for verified rentals and flexible leasing solutions worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="Rentals.html" class="text-gray-300 hover:text-white transition-colors">Rentals</a></li>
+                        <li><a href="Leasing.html" class="text-gray-300 hover:text-white transition-colors">Leasing</a></li>
+                        <li><a href="Services.html" class="text-gray-300 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="Contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start gap-3 justify-center md:justify-start">
+                            <i class="fas fa-map-marker-alt mt-1 text-accent"></i>
+                            <span>MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-center md:justify-start">
+                            <i class="fab fa-whatsapp text-accent text-xl"></i>
+                            <a href="https://wa.me/917010792745" class="hover:text-white transition-colors">+91 70107 92745</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 LeaseHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Text Animation
+            gsap.from('.gs-hero-text', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: 'power3.out'
+            });
+
+            // Mouse Parallax for Hero Elements
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+
+                document.querySelectorAll('.gs-parallax').forEach(el => {
+                    const speed = el.getAttribute('data-speed');
+                    const moveX = (x - 0.5) * 100 * speed;
+                    const moveY = (y - 0.5) * 100 * speed;
+                    gsap.to(el, {
+                        x: moveX,
+                        y: moveY,
+                        duration: 1,
+                        ease: 'power1.out'
+                    });
+                });
+            });
+
+            // Pricing Cards Animation
+            gsap.from('.gs-price-card', {
+                scrollTrigger: {
+                    trigger: '.gs-price-card',
+                    start: 'top 80%',
+                },
+                y: 100,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: "back.out(1.5)"
+            });
+        });
+    </script>
+</body>
+</html>

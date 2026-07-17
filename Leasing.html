@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leasing Solutions | LeaseHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-primary antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 py-4 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="assets/Brand-logo.webp" alt="LeaseHub Logo" class="h-10 w-auto" style="filter: brightness(0) saturate(100%) invert(20%) sepia(50%) saturate(1400%) hue-rotate(200deg) brightness(95%) contrast(100%);">
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center text-primary font-medium">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="Rentals.html" class="nav-link">Rentals</a>
+                <a href="Leasing.html" class="nav-link text-accent">Leasing</a>
+                <a href="Services.html" class="nav-link">Services</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="Login.html" class="btn-primary px-6 py-2 rounded-full font-semibold">Login</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-primary text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary shadow-lg absolute w-full left-0 top-full flex flex-col space-y-4 px-6 py-6 border-t border-gray-100">
+            <a href="index.html" class="text-primary hover:text-accent font-medium">Home</a>
+            <a href="Rentals.html" class="text-primary hover:text-accent font-medium">Rentals</a>
+            <a href="Leasing.html" class="text-accent font-semibold">Leasing</a>
+            <a href="Services.html" class="text-primary hover:text-accent font-medium">Services</a>
+            <a href="Contact.html" class="text-primary hover:text-accent font-medium">Contact</a>
+            <a href="Login.html" class="btn-primary text-center py-2 rounded-lg font-semibold mt-4">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 bg-primary text-white overflow-hidden min-h-[50vh] flex items-center">
+        <div class="absolute inset-0 z-0">
+            <img src="assets/villa-2.webp" class="w-full h-full object-cover opacity-20" alt="Leasing background">
+        </div>
+        <div class="container mx-auto px-4 md:px-8 relative z-10 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6" data-aos="fade-down">Flexible Leasing Solutions</h1>
+            <p class="text-xl text-blue-200 mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">Tailored corporate and personal leasing structures designed to scale with your specific needs.</p>
+            <div data-aos="zoom-in" data-aos-delay="200">
+                <a href="#consultation" class="btn-accent px-8 py-4 rounded-full font-bold text-lg inline-block shadow-lg">Schedule Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leasing Benefits -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Why Lease With Us?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Experience unmatched flexibility and financial benefits.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 text-center hover-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-coins text-4xl text-accent mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Conserve Capital</h3>
+                    <p class="text-gray-500">Keep your cash flow intact by avoiding large upfront purchases.</p>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 text-center hover-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-sync-alt text-4xl text-primary mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Upgrade Easily</h3>
+                    <p class="text-gray-500">Stay current with the latest assets and equipment effortlessly.</p>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 text-center hover-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-file-invoice-dollar text-4xl text-accent mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Tax Benefits</h3>
+                    <p class="text-gray-500">Leasing payments may be fully deductible as operational expenses.</p>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 text-center hover-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-sliders-h text-4xl text-primary mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Custom Terms</h3>
+                    <p class="text-gray-500">Flexible end-of-lease options tailored to your long-term goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries We Serve -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="text-3xl font-bold mb-10 text-center">Industries We Serve</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm text-center group hover:bg-primary hover:text-white transition-all cursor-pointer">
+                    <i class="fas fa-city text-3xl text-primary group-hover:text-accent mb-4 transition-colors"></i>
+                    <h4 class="font-bold">Office</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm text-center group hover:bg-primary hover:text-white transition-all cursor-pointer">
+                    <i class="fas fa-store text-3xl text-primary group-hover:text-accent mb-4 transition-colors"></i>
+                    <h4 class="font-bold">Retail</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm text-center group hover:bg-primary hover:text-white transition-all cursor-pointer">
+                    <i class="fas fa-industry text-3xl text-primary group-hover:text-accent mb-4 transition-colors"></i>
+                    <h4 class="font-bold">Industrial</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm text-center group hover:bg-primary hover:text-white transition-all cursor-pointer">
+                    <i class="fas fa-hospital text-3xl text-primary group-hover:text-accent mb-4 transition-colors"></i>
+                    <h4 class="font-bold">Healthcare</h4>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm text-center group hover:bg-primary hover:text-white transition-all cursor-pointer">
+                    <i class="fas fa-graduation-cap text-3xl text-primary group-hover:text-accent mb-4 transition-colors"></i>
+                    <h4 class="font-bold">Education</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leasing Process (Animated Timeline) -->
+    <section class="py-20 bg-white relative">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="text-3xl font-bold mb-16 text-center">Our Leasing Process</h2>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gray-200">
+                    <div class="w-full bg-accent h-0 gs-timeline-fill"></div>
+                </div>
+
+                <!-- Timeline Items -->
+                <div class="relative flex justify-between items-center mb-16 w-full gs-timeline-item">
+                    <div class="w-5/12 text-right pr-8">
+                        <h3 class="text-xl font-bold text-primary mb-2">1. Consultation</h3>
+                        <p class="text-gray-500 text-sm">We assess your specific needs and constraints.</p>
+                    </div>
+                    <div class="w-12 h-12 bg-primary rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold z-10 relative">1</div>
+                    <div class="w-5/12 pl-8"></div>
+                </div>
+
+                <div class="relative flex justify-between items-center mb-16 w-full gs-timeline-item">
+                    <div class="w-5/12 pr-8"></div>
+                    <div class="w-12 h-12 bg-primary rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold z-10 relative">2</div>
+                    <div class="w-5/12 text-left pl-8">
+                        <h3 class="text-xl font-bold text-primary mb-2">2. Proposal</h3>
+                        <p class="text-gray-500 text-sm">Customized leasing options with clear terms.</p>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-between items-center mb-16 w-full gs-timeline-item">
+                    <div class="w-5/12 text-right pr-8">
+                        <h3 class="text-xl font-bold text-primary mb-2">3. Agreement</h3>
+                        <p class="text-gray-500 text-sm">Finalize the contract securely and digitally.</p>
+                    </div>
+                    <div class="w-12 h-12 bg-primary rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold z-10 relative">3</div>
+                    <div class="w-5/12 pl-8"></div>
+                </div>
+
+                <div class="relative flex justify-between items-center w-full gs-timeline-item">
+                    <div class="w-5/12 pr-8"></div>
+                    <div class="w-12 h-12 bg-accent rounded-full border-4 border-white shadow flex items-center justify-center text-white font-bold z-10 relative"><i class="fas fa-check"></i></div>
+                    <div class="w-5/12 text-left pl-8">
+                        <h3 class="text-xl font-bold text-primary mb-2">4. Delivery</h3>
+                        <p class="text-gray-500 text-sm">Access your new assets with complete support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Lease Calculator -->
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6">Lease Calculator</h2>
+                    <p class="text-blue-200 mb-8">Estimate your monthly payments instantly. Note that these are approximations, and actual terms may vary based on credit and specific asset types.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent"></i> Transparent Pricing</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent"></i> No Hidden Fees</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-accent"></i> Instant Approvals</li>
+                    </ul>
+                </div>
+                <div class="lg:w-1/2 bg-white rounded-3xl p-8 text-primary shadow-2xl w-full max-w-lg mx-auto transform hover:scale-[1.02] transition-transform">
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold mb-2">Asset Value ($)</label>
+                        <input type="number" id="calc-value" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-primary" value="50000">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold mb-2">Lease Term (Months)</label>
+                        <select id="calc-term" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-primary appearance-none">
+                            <option value="12">12 Months</option>
+                            <option value="24">24 Months</option>
+                            <option value="36" selected>36 Months</option>
+                            <option value="48">48 Months</option>
+                            <option value="60">60 Months</option>
+                        </select>
+                    </div>
+                    <div class="mb-8">
+                        <label class="block text-sm font-bold mb-2">Interest Rate (%)</label>
+                        <input type="range" id="calc-rate" min="1" max="15" step="0.5" value="5" class="w-full accent-primary">
+                        <div class="text-right text-sm font-bold mt-1"><span id="rate-display">5</span>%</div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100">
+                        <p class="text-sm text-gray-500 mb-1">Estimated Monthly Payment</p>
+                        <div class="text-4xl font-bold text-accent" id="calc-result">$1,498</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8 max-w-3xl">
+            <h2 class="text-3xl font-bold mb-10 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none">
+                        What happens at the end of the lease?
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-600 hidden">
+                        At the end of your lease, you typically have three options: return the asset, renew the lease for another term, or purchase the asset at its fair market value.
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none">
+                        Can I upgrade my equipment during the lease?
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-600 hidden">
+                        Yes, our flexible terms often allow you to upgrade equipment during the term. We can structure a new lease that rolls remaining payments into the new agreement.
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none">
+                        Who is responsible for maintenance?
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-gray-600 hidden">
+                        Maintenance responsibility depends on the type of lease. A standard operating lease usually requires the lessee to maintain the asset, though we offer comprehensive maintenance packages.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation CTA -->
+    <section id="consultation" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-8 max-w-4xl">
+            <div class="bg-primary rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-accent rounded-full opacity-20 filter blur-2xl"></div>
+                <div class="relative z-10 text-center mb-10">
+                    <h2 class="text-3xl font-bold text-white mb-4">Schedule a Consultation</h2>
+                    <p class="text-blue-200">Our experts will help you design the perfect leasing structure.</p>
+                </div>
+                <form class="relative z-10 bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Full Name</label>
+                            <input type="text" required class="input-field w-full px-4 py-3 rounded-lg bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Company Name</label>
+                            <input type="text" required class="input-field w-full px-4 py-3 rounded-lg bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Email Address</label>
+                            <input type="email" required class="input-field w-full px-4 py-3 rounded-lg bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Interest</label>
+                            <select required class="input-field w-full px-4 py-3 rounded-lg bg-gray-50 appearance-none">
+                                <option value="">Select an option</option>
+                                <option>Office Leasing</option>
+                                <option>Vehicle Leasing</option>
+                                <option>Equipment</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-accent w-full py-4 rounded-xl font-bold text-lg">Request Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-secondary pt-20 pb-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <img src="assets/Brand-logo.webp" alt="LeaseHub Logo" class="h-12 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-300 mb-6 max-w-xs">Your trusted partner for verified rentals and flexible leasing solutions worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="Rentals.html" class="text-gray-300 hover:text-white transition-colors">Rentals</a></li>
+                        <li><a href="Leasing.html" class="text-gray-300 hover:text-white transition-colors">Leasing</a></li>
+                        <li><a href="Services.html" class="text-gray-300 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="Contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start gap-3 justify-center md:justify-start">
+                            <i class="fas fa-map-marker-alt mt-1 text-accent"></i>
+                            <span>MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-center md:justify-start">
+                            <i class="fab fa-whatsapp text-accent text-xl"></i>
+                            <a href="https://wa.me/917010792745" class="hover:text-white transition-colors">+91 70107 92745</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 LeaseHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Timeline Animation
+            gsap.to('.gs-timeline-fill', {
+                scrollTrigger: {
+                    trigger: '.gs-timeline-fill',
+                    start: 'top center',
+                    end: 'bottom top',
+                    scrub: 1
+                },
+                height: '100%',
+                ease: 'none'
+            });
+
+            gsap.from('.gs-timeline-item', {
+                scrollTrigger: {
+                    trigger: '.gs-timeline-item',
+                    start: 'top 80%',
+                },
+                y: 50,
+                opacity: 0,
+                stagger: 0.3,
+                duration: 1,
+                ease: 'power3.out'
+            });
+
+            // Calculator Logic
+            const valInput = document.getElementById('calc-value');
+            const termInput = document.getElementById('calc-term');
+            const rateInput = document.getElementById('calc-rate');
+            const rateDisplay = document.getElementById('rate-display');
+            const resultDisplay = document.getElementById('calc-result');
+
+            function calculateLease() {
+                const P = parseFloat(valInput.value) || 0;
+                const n = parseInt(termInput.value) || 0;
+                const r = parseFloat(rateInput.value) / 100 / 12 || 0;
+                
+                rateDisplay.textContent = rateInput.value;
+                
+                if(P > 0 && n > 0) {
+                    let pmt;
+                    if (r === 0) pmt = P / n;
+                    else pmt = (P * r) / (1 - Math.pow(1 + r, -n));
+                    resultDisplay.textContent = '$' + pmt.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
+                } else {
+                    resultDisplay.textContent = '$0';
+                }
+            }
+
+            valInput.addEventListener('input', calculateLease);
+            termInput.addEventListener('change', calculateLease);
+            rateInput.addEventListener('input', calculateLease);
+            calculateLease(); // Initial calc
+
+            // FAQ Accordion
+            const faqs = document.querySelectorAll('.faq-item button');
+            faqs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    
+                    // Close others
+                    faqs.forEach(otherBtn => {
+                        if (otherBtn !== btn) {
+                            otherBtn.nextElementSibling.classList.add('hidden');
+                            otherBtn.querySelector('i').classList.remove('rotate-180');
+                        }
+                    });
+
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

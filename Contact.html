@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | LeaseHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Floating Label CSS */
+        .floating-input {
+            width: 100%;
+            padding: 1rem 1rem 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            background-color: #f9fafb;
+            transition: border-color 0.3s;
+        }
+        .floating-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .floating-label {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+        .floating-input:focus + .floating-label,
+        .floating-input:not(:placeholder-shown) + .floating-label {
+            top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-primary antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 py-4 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="assets/Brand-logo.webp" alt="LeaseHub Logo" class="h-10 w-auto" style="filter: brightness(0) saturate(100%) invert(20%) sepia(50%) saturate(1400%) hue-rotate(200deg) brightness(95%) contrast(100%);">
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center text-primary font-medium">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="Rentals.html" class="nav-link">Rentals</a>
+                <a href="Leasing.html" class="nav-link">Leasing</a>
+                <a href="Services.html" class="nav-link">Services</a>
+                <a href="Contact.html" class="nav-link text-accent">Contact</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="Login.html" class="btn-primary px-6 py-2 rounded-full font-semibold">Login</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-primary text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary shadow-lg absolute w-full left-0 top-full flex flex-col space-y-4 px-6 py-6 border-t border-gray-100">
+            <a href="index.html" class="text-primary hover:text-accent font-medium">Home</a>
+            <a href="Rentals.html" class="text-primary hover:text-accent font-medium">Rentals</a>
+            <a href="Leasing.html" class="text-primary hover:text-accent font-medium">Leasing</a>
+            <a href="Services.html" class="text-primary hover:text-accent font-medium">Services</a>
+            <a href="Contact.html" class="text-accent font-semibold">Contact</a>
+            <a href="Login.html" class="btn-primary text-center py-2 rounded-lg font-semibold mt-4">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-20 bg-primary text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4" data-aos="fade-down">Let's Talk</h1>
+            <p class="text-xl text-blue-200 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">Have questions about our rentals or leasing solutions? Our team is here to help.</p>
+        </div>
+    </section>
+
+    <!-- Contact Cards & Form -->
+    <section class="py-20 -mt-16 relative z-20">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Phone -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center hover-card">
+                    <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-6 text-primary text-2xl">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Phone / WhatsApp</h3>
+                    <p class="text-gray-500 mb-4">Mon-Fri from 9am to 6pm.</p>
+                    <a href="https://wa.me/917010792745" class="text-accent font-bold text-lg">+91 70107 92745</a>
+                </div>
+                <!-- Email -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center hover-card transform md:-translate-y-4">
+                    <div class="w-16 h-16 rounded-full bg-orange-50 flex items-center justify-center mx-auto mb-6 text-accent text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Email Address</h3>
+                    <p class="text-gray-500 mb-4">We usually reply within 24 hours.</p>
+                    <a href="mailto:support@leasehub.com" class="text-primary font-bold text-lg">support@leasehub.com</a>
+                </div>
+                <!-- Office -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center hover-card">
+                    <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-6 text-primary text-2xl">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Headquarters</h3>
+                    <p class="text-gray-500 mb-4">Salem, Tamil Nadu 636008.</p>
+                    <p class="text-primary font-bold">MMR Complex, Chinna Thirupathi</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 md:p-12 max-w-4xl mx-auto" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-8 text-center text-primary">Send us a Message</h2>
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative h-14">
+                            <input type="text" id="fname" required class="floating-input h-full w-full" placeholder=" ">
+                            <label for="fname" class="floating-label">First Name *</label>
+                        </div>
+                        <div class="relative h-14">
+                            <input type="text" id="lname" required class="floating-input h-full w-full" placeholder=" ">
+                            <label for="lname" class="floating-label">Last Name *</label>
+                        </div>
+                    </div>
+                    <div class="relative h-14">
+                        <input type="email" id="email" required class="floating-input h-full w-full" placeholder=" ">
+                        <label for="email" class="floating-label">Email Address *</label>
+                    </div>
+                    <div class="relative h-14">
+                        <select required class="floating-input h-full w-full appearance-none">
+                            <option value="" disabled selected hidden></option>
+                            <option>Rental Inquiry</option>
+                            <option>Leasing Solutions</option>
+                            <option>Support & Maintenance</option>
+                            <option>Other</option>
+                        </select>
+                        <label class="floating-label" style="top: 0.5rem; font-size: 0.75rem; color: var(--primary);">Subject *</label>
+                        <i class="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                    </div>
+                    <div class="relative">
+                        <textarea id="message" required rows="5" class="floating-input w-full resize-none pt-6" placeholder=" "></textarea>
+                        <label for="message" class="floating-label" style="top: 1rem;">Your Message *</label>
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-4 rounded-xl font-bold text-lg">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Locations -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="text-3xl font-bold mb-10 text-center">Our Office Locations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm group">
+                    <div class="h-48 bg-gray-200 overflow-hidden">
+                        <img src="assets/Apartments-1.webp" alt="Office" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Salem Headquarters</h3>
+                        <p class="text-gray-500 mb-4">MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+                        <a href="#" class="text-accent font-bold flex items-center gap-2">Get Directions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm group">
+                    <div class="h-48 bg-gray-200 overflow-hidden">
+                        <img src="assets/Apartments-2.webp" alt="Office" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Chennai Branch</h3>
+                        <p class="text-gray-500 mb-4">RMZ Millenia Business Park, Phase 2, Campus 4B, Dr MGR Road, Chennai, Tamil Nadu 600096</p>
+                        <a href="#" class="text-accent font-bold flex items-center gap-2">Get Directions <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & FAQ -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary opacity-5"></div>
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- FAQ -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 text-primary">Frequently Asked Questions</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item shadow-sm">
+                            <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none">
+                                How fast can I get a rental approved?
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                            </button>
+                            <div class="px-6 pb-4 text-gray-600 hidden">
+                                Our automated verification system usually processes standard rentals within minutes. Commercial leases may take 24-48 hours.
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item shadow-sm">
+                            <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none">
+                                Are there any hidden cancellation fees?
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                            </button>
+                            <div class="px-6 pb-4 text-gray-600 hidden">
+                                We believe in total transparency. All cancellation policies are clearly stated before you sign any agreement.
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden faq-item shadow-sm">
+                            <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none">
+                                Do you provide support outside business hours?
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                            </button>
+                            <div class="px-6 pb-4 text-gray-600 hidden">
+                                Yes, our Premium and Business tier clients have access to 24/7 dedicated support for emergencies.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Glass Card -->
+                <div class="bg-white/70 backdrop-blur-md border border-white/40 p-10 rounded-3xl shadow-[0_8px_32px_0_rgba(31,60,136,0.1)] gs-glass">
+                    <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+                    <p class="text-gray-600 mb-8">Subscribe to our newsletter for the latest rental insights and exclusive offers.</p>
+                    <form class="space-y-4">
+                        <div class="relative">
+                            <input type="email" required placeholder="Enter your email" class="w-full px-6 py-4 rounded-xl bg-white/50 border border-white focus:outline-none focus:ring-2 focus:ring-primary backdrop-blur-sm">
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-4 rounded-xl font-bold shadow-lg">Subscribe</button>
+                    </form>
+                    <p class="text-xs text-gray-400 mt-4 text-center">We respect your privacy. No spam.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Partnerships -->
+    <section class="py-20 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 md:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-10 text-primary" data-aos="fade-up">Trusted by Global Partners</h2>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-60" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fab fa-aws text-5xl hover:text-primary transition-colors cursor-pointer"></i>
+                <i class="fab fa-stripe text-5xl hover:text-primary transition-colors cursor-pointer"></i>
+                <i class="fab fa-google text-5xl hover:text-primary transition-colors cursor-pointer"></i>
+                <i class="fab fa-apple text-5xl hover:text-primary transition-colors cursor-pointer"></i>
+                <i class="fab fa-microsoft text-5xl hover:text-primary transition-colors cursor-pointer"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Guarantee -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-10 md:p-16 text-center shadow-xl border border-gray-100" data-aos="flip-up">
+                <div class="w-20 h-20 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-6 text-accent text-3xl">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Our Service Guarantee</h2>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">We promise a response within 24 hours for all standard inquiries, and immediate assistance for critical leasing issues. Your satisfaction and trust are our top priorities.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 px-6 py-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <h4 class="font-bold text-3xl text-primary mb-2">24h</h4>
+                        <p class="text-sm text-gray-500 font-bold uppercase tracking-wider">Standard Response</p>
+                    </div>
+                    <div class="bg-gray-50 px-6 py-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <h4 class="font-bold text-3xl text-primary mb-2">&lt; 1h</h4>
+                        <p class="text-sm text-gray-500 font-bold uppercase tracking-wider">Premium Support</p>
+                    </div>
+                    <div class="bg-gray-50 px-6 py-6 rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+                        <h4 class="font-bold text-3xl text-primary mb-2">99.9%</h4>
+                        <p class="text-sm text-gray-500 font-bold uppercase tracking-wider">Resolution Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Need Immediate Help CTA -->
+    <section class="py-16 bg-accent text-primary text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-4">Need Immediate Help?</h2>
+            <p class="mb-8">Our support agents are available right now on WhatsApp.</p>
+            <a href="https://wa.me/917010792745" class="btn-primary px-8 py-4 rounded-full font-bold text-lg inline-flex items-center gap-3">
+                <i class="fab fa-whatsapp text-2xl"></i> Chat with Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-secondary pt-20 pb-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <img src="assets/Brand-logo.webp" alt="LeaseHub Logo" class="h-12 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-300 mb-6 max-w-xs">Your trusted partner for verified rentals and flexible leasing solutions worldwide.</p>
+                    <div class="flex space-x-4">
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="404.html" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="Rentals.html" class="text-gray-300 hover:text-white transition-colors">Rentals</a></li>
+                        <li><a href="Leasing.html" class="text-gray-300 hover:text-white transition-colors">Leasing</a></li>
+                        <li><a href="Services.html" class="text-gray-300 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="Contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="404.html" class="text-gray-300 hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-accent">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start gap-3 justify-center md:justify-start">
+                            <i class="fas fa-map-marker-alt mt-1 text-accent"></i>
+                            <span>MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-center md:justify-start">
+                            <i class="fab fa-whatsapp text-accent text-xl"></i>
+                            <a href="https://wa.me/917010792745" class="hover:text-white transition-colors">+91 70107 92745</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 LeaseHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // FAQ Accordion
+            const faqs = document.querySelectorAll('.faq-item button');
+            faqs.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    
+                    faqs.forEach(otherBtn => {
+                        if (otherBtn !== btn) {
+                            otherBtn.nextElementSibling.classList.add('hidden');
+                            otherBtn.querySelector('i').classList.remove('rotate-180');
+                        }
+                    });
+
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // Glass Card Float Animation
+            gsap.to('.gs-glass', {
+                y: -10,
+                duration: 2,
+                yoyo: true,
+                repeat: -1,
+                ease: 'power1.inOut'
+            });
+        });
+    </script>
+</body>
+</html>

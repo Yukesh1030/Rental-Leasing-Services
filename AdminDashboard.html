@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | LeaseHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-primary antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="bg-primary text-white w-64 flex-shrink-0 flex flex-col transition-all duration-300 md:translate-x-0 -translate-x-full fixed md:relative z-40 h-full">
+        <div class="p-6 flex items-center justify-between">
+            <img src="assets/Brand-logo.webp" alt="Logo" class="h-8" style="filter: brightness(0) invert(1);">
+            <button id="close-sidebar" class="md:hidden text-white"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="px-6 py-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-xl">A</div>
+                <div>
+                    <h3 class="font-bold text-sm">System Admin</h3>
+                    <p class="text-xs text-blue-200">admin@leasehub.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+            <!-- Menu 1 -->
+            <div class="mb-2">
+                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
+                    <span class="flex items-center gap-3"><i class="fas fa-building w-5"></i> Rental Management</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </button>
+                <div class="bg-white/5 hidden submenu">
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Total Listings</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Add New Rental</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Edit Listings</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Delete Listings</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Featured Listings</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Rental Categories</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Rental Status</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Property Images Gallery</a>
+                </div>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="mb-2">
+                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
+                    <span class="flex items-center gap-3"><i class="fas fa-file-contract w-5"></i> Lease Management</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </button>
+                <div class="bg-white/5 hidden submenu">
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Active Leases</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Pending Lease Requests</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Lease Renewals</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Expired Leases</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Contract Details</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Lease History</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Download Agreements</a>
+                </div>
+            </div>
+
+            <!-- Menu 3 -->
+            <div class="mb-2">
+                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
+                    <span class="flex items-center gap-3"><i class="fas fa-users w-5"></i> Customer Management</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </button>
+                <div class="bg-white/5 hidden submenu">
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Total Customers</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">New Registrations</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Customer Profiles</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Verification Status</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Rental History</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Account Status</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Customer Feedback</a>
+                </div>
+            </div>
+
+            <!-- Menu 4 -->
+            <div class="mb-2">
+                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
+                    <span class="flex items-center gap-3"><i class="fas fa-chart-line w-5"></i> Payments & Reports</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </button>
+                <div class="bg-white/5 hidden submenu">
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Payment Overview</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Monthly Revenue</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Pending Payments</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Refund Requests</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Invoices</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Financial Reports</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Download Reports</a>
+                </div>
+            </div>
+
+            <!-- Menu 5 -->
+            <div class="mb-2">
+                <button class="w-full px-6 py-3 flex items-center justify-between text-left hover:bg-white/10 transition-colors focus:outline-none menu-btn">
+                    <span class="flex items-center gap-3"><i class="fas fa-cog w-5"></i> Platform Settings</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </button>
+                <div class="bg-white/5 hidden submenu">
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Company Profile</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Rental Categories</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Notification Settings</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Email Templates</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Security Settings</a>
+                    <a href="404.html" class="block pl-14 pr-6 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10">Admin Profile</a>
+                </div>
+            </div>
+            
+            <div class="mt-4 px-6">
+                <a href="Login.html" class="w-full py-2 flex items-center gap-3 text-red-400 hover:text-red-300 transition-colors">
+                    <i class="fas fa-sign-out-alt w-5"></i> Logout
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Top Header -->
+        <header class="bg-white shadow-sm z-10 px-6 py-4 flex justify-between items-center h-16 flex-shrink-0">
+            <button id="open-sidebar" class="md:hidden text-primary text-xl"><i class="fas fa-bars"></i></button>
+            <h2 class="text-xl font-bold hidden md:block">Dashboard Overview</h2>
+            
+            <div class="flex items-center gap-6">
+                <button class="relative text-gray-400 hover:text-primary transition-colors">
+                    <i class="fas fa-bell text-xl"></i>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white text-[8px] text-white flex items-center justify-center font-bold">3</span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-accent text-primary flex items-center justify-center font-bold cursor-pointer">
+                    A
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 custom-scrollbar relative">
+            <div class="absolute inset-0 bg-primary opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #1F3C88 1px, transparent 0); background-size: 30px 30px;"></div>
+            
+            <div class="relative z-10">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 text-primary flex items-center justify-center text-2xl"><i class="fas fa-building"></i></div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-bold mb-1">Total Rentals</p>
+                            <h3 class="text-2xl font-bold">1,245</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full bg-orange-50 text-accent flex items-center justify-center text-2xl"><i class="fas fa-file-contract"></i></div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-bold mb-1">Active Leases</p>
+                            <h3 class="text-2xl font-bold">876</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 text-primary flex items-center justify-center text-2xl"><i class="fas fa-users"></i></div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-bold mb-1">Registered Customers</p>
+                            <h3 class="text-2xl font-bold">3,492</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 gs-card flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full bg-orange-50 text-accent flex items-center justify-center text-2xl"><i class="fas fa-dollar-sign"></i></div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-bold mb-1">Monthly Revenue</p>
+                            <h3 class="text-2xl font-bold">$1.2M</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Recent Activities -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 gs-fade">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold">Recent Activities</h3>
+                            <a href="404.html" class="text-accent text-sm font-bold hover:underline">View All</a>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-primary flex items-center justify-center flex-shrink-0"><i class="fas fa-plus"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm">New Rental Added</h4>
+                                    <p class="text-xs text-gray-500">Luxury Villa in Beverly Hills added to catalog.</p>
+                                </div>
+                                <span class="ml-auto text-xs text-gray-400">2 mins ago</span>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-green-50 text-green-500 flex items-center justify-center flex-shrink-0"><i class="fas fa-check"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Lease Approved</h4>
+                                    <p class="text-xs text-gray-500">Corporate lease #4920 for Office Space confirmed.</p>
+                                </div>
+                                <span class="ml-auto text-xs text-gray-400">1 hour ago</span>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center flex-shrink-0"><i class="fas fa-user-plus"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Customer Registered</h4>
+                                    <p class="text-xs text-gray-500">Sarah Jenkins completed KYC verification.</p>
+                                </div>
+                                <span class="ml-auto text-xs text-gray-400">3 hours ago</span>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-orange-50 text-accent flex items-center justify-center flex-shrink-0"><i class="fas fa-money-bill-wave"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Payment Received</h4>
+                                    <p class="text-xs text-gray-500">$4,200 received from John Doe for Apartment #21.</p>
+                                </div>
+                                <span class="ml-auto text-xs text-gray-400">5 hours ago</span>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-red-50 text-red-500 flex items-center justify-center flex-shrink-0"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Lease Expired</h4>
+                                    <p class="text-xs text-gray-500">SUV lease #3321 has expired.</p>
+                                </div>
+                                <span class="ml-auto text-xs text-gray-400">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 gs-fade">
+                        <h3 class="text-xl font-bold mb-6">Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="404.html" class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-primary hover:text-primary transition-colors text-center">
+                                <i class="fas fa-plus-circle text-2xl text-accent mb-1"></i>
+                                <span class="text-xs font-bold">Add Rental</span>
+                            </a>
+                            <a href="404.html" class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-primary hover:text-primary transition-colors text-center">
+                                <i class="fas fa-file-signature text-2xl text-accent mb-1"></i>
+                                <span class="text-xs font-bold">Create Lease</span>
+                            </a>
+                            <a href="404.html" class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-primary hover:text-primary transition-colors text-center">
+                                <i class="fas fa-chart-pie text-2xl text-accent mb-1"></i>
+                                <span class="text-xs font-bold">Generate Report</span>
+                            </a>
+                            <a href="404.html" class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-primary hover:text-primary transition-colors text-center">
+                                <i class="fas fa-paper-plane text-2xl text-accent mb-1"></i>
+                                <span class="text-xs font-bold">Send Notification</span>
+                            </a>
+                        </div>
+                        
+                        <!-- Dynamic Email Section Request -->
+                        <div class="mt-8 border-t border-gray-100 pt-6">
+                            <h4 class="text-sm font-bold mb-4">Pending Emails</h4>
+                            <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 text-sm">
+                                <p class="font-bold text-primary mb-1">System Notice</p>
+                                <p class="text-gray-500 mb-2">3 users require document verification to proceed with their lease applications.</p>
+                                <a href="404.html" class="text-accent font-bold">Review Documents <i class="fas fa-arrow-right text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-primary/50 z-30 hidden md:hidden backdrop-blur-sm transition-opacity opacity-0"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sidebar Toggle Logic
+            const sidebar = document.getElementById('sidebar');
+            const openBtn = document.getElementById('open-sidebar');
+            const closeBtn = document.getElementById('close-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                if(sidebar.classList.contains('-translate-x-full')) {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('opacity-100');
+                } else {
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => overlay.classList.add('opacity-100'), 10);
+                }
+            }
+
+            openBtn.addEventListener('click', toggleSidebar);
+            closeBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+
+            // Accordion Menu Logic
+            const menuBtns = document.querySelectorAll('.menu-btn');
+            menuBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const submenu = btn.nextElementSibling;
+                    const icon = btn.querySelector('.fa-chevron-down');
+                    
+                    // Close others
+                    menuBtns.forEach(otherBtn => {
+                        if (otherBtn !== btn) {
+                            otherBtn.nextElementSibling.classList.add('hidden');
+                            otherBtn.querySelector('.fa-chevron-down').classList.remove('rotate-180');
+                        }
+                    });
+
+                    submenu.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // GSAP Animations
+            gsap.from('.gs-card', {
+                y: 20,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.1,
+                ease: 'power2.out'
+            });
+
+            gsap.from('.gs-fade', {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                delay: 0.4,
+                ease: 'power3.out'
+            });
+        });
+    </script>
+</body>
+</html>

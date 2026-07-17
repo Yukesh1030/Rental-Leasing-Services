@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | LeaseHub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        accent: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch-text {
+            font-size: 12rem;
+            font-weight: 900;
+            line-height: 1;
+            color: white;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 10;
+        }
+        @media (max-width: 768px) {
+            .glitch-text {
+                font-size: 8rem;
+            }
+        }
+        /* Mouse trail effect */
+        .cursor-trail {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            z-index: 50;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px var(--accent);
+        }
+    </style>
+</head>
+<body class="bg-primary text-secondary antialiased h-screen overflow-hidden relative">
+
+    <!-- Background -->
+    <div class="absolute inset-0 z-0">
+        <img src="assets/villa-2.webp" alt="Background" class="w-full h-full object-cover opacity-20 filter blur-sm">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent"></div>
+    </div>
+
+    <!-- Floating Shapes -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="gs-shape absolute top-1/4 left-1/4 w-32 h-32 bg-accent/20 rounded-full blur-xl"></div>
+        <div class="gs-shape absolute bottom-1/4 right-1/4 w-48 h-48 bg-blue-400/20 rounded-full blur-xl"></div>
+        <div class="gs-shape absolute top-1/2 left-1/2 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+    </div>
+
+    <div class="relative z-10 h-full flex flex-col items-center justify-center p-4 text-center">
+        
+        <div class="glitch-wrapper mb-4 gs-fade" data-delay="0.1">
+            <div class="glitch-text gs-float">404</div>
+        </div>
+        
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 gs-fade" data-delay="0.3">Oops! You seem to be lost.</h2>
+        <p class="text-lg text-blue-200 max-w-md mx-auto mb-10 gs-fade" data-delay="0.5">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+        
+        <div class="flex flex-col sm:flex-row items-center gap-4 gs-fade" data-delay="0.7">
+            <button onclick="window.history.back()" class="btn-outline border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-full font-bold w-full sm:w-auto flex items-center justify-center gap-2 transition-all">
+                <i class="fas fa-arrow-left"></i> Go Back
+            </button>
+            <a href="index.html" class="btn-accent px-8 py-4 rounded-full font-bold w-full sm:w-auto flex items-center justify-center gap-2 shadow-lg shadow-accent/30 transition-all hover:-translate-y-1">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Mouse trails -->
+    <div class="cursor-trail" id="trail1"></div>
+    <div class="cursor-trail" id="trail2"></div>
+    <div class="cursor-trail" id="trail3"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Floating animation for 404
+            gsap.to('.gs-float', {
+                y: -20,
+                duration: 2,
+                yoyo: true,
+                repeat: -1,
+                ease: 'power1.inOut'
+            });
+
+            // Fade in elements sequentially
+            document.querySelectorAll('.gs-fade').forEach(el => {
+                const delay = el.getAttribute('data-delay') || 0;
+                gsap.from(el, {
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    delay: delay,
+                    ease: 'power3.out'
+                });
+            });
+
+            // Floating background shapes
+            document.querySelectorAll('.gs-shape').forEach(shape => {
+                gsap.to(shape, {
+                    x: "random(-100, 100)",
+                    y: "random(-100, 100)",
+                    duration: "random(5, 10)",
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut"
+                });
+            });
+
+            // Interactive Mouse Trail
+            const trails = [
+                document.getElementById('trail1'),
+                document.getElementById('trail2'),
+                document.getElementById('trail3')
+            ];
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // Show trails on first move
+                trails.forEach(t => t.style.opacity = 0.5);
+            });
+
+            gsap.ticker.add(() => {
+                // Animate trails following mouse with delay
+                gsap.to(trails[0], { x: mouseX, y: mouseY, duration: 0.1 });
+                gsap.to(trails[1], { x: mouseX, y: mouseY, duration: 0.2 });
+                gsap.to(trails[2], { x: mouseX, y: mouseY, duration: 0.3 });
+            });
+        });
+    </script>
+</body>
+</html>
