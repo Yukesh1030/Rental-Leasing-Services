@@ -116,6 +116,15 @@
                 else { password.classList.remove('border-red-500'); }
 
                 if(isValid) {
+                    // Extract username from email and capitalize first letter
+                    const emailValue = email.value.trim();
+                    const derivedName = emailValue.split('@')[0];
+                    const username = derivedName.charAt(0).toUpperCase() + derivedName.slice(1);
+                    
+                    // Save to localStorage
+                    localStorage.setItem('email', emailValue);
+                    localStorage.setItem('username', username);
+
                     if(role === 'admin') {
                         window.location.href = 'AdminDashboard.html';
                     } else {
